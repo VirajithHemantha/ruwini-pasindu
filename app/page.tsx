@@ -1,14 +1,12 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { EnvelopeOpener } from '@/components/envelope-opener';
+import IntroVideo from '@/components/sections/IntroVideo';
 import HeroSection from '@/components/sections/HeroSection';
 import StorySection from '@/components/sections/StorySection';
 import CeremonyDetails from '@/components/sections/CeremonyDetails';
 import CountdownSection from '@/components/sections/CountdownSection';
-import GallerySection from '@/components/sections/GallerySection';
 import VenueLocation from '@/components/sections/VenueLocation';
-import RSVPSection from '@/components/sections/RSVPSection';
 import BlessingsSection from '@/components/sections/BlessingsSection';
 import FooterSection from '@/components/sections/FooterSection';
 import MusicPlayer from '@/components/MusicPlayer';
@@ -27,16 +25,14 @@ export default function Home() {
       <MusicPlayer />
 
       {!isOpened ? (
-        <EnvelopeOpener onEnvelopeOpen={() => setIsOpened(true)} />
+        <IntroVideo onComplete={() => setIsOpened(true)} />
       ) : (
         <>
           <HeroSection />
           <StorySection />
           <CeremonyDetails />
           <CountdownSection />
-          <GallerySection />
           <VenueLocation />
-          <RSVPSection />
           <BlessingsSection />
           <FooterSection />
         </>

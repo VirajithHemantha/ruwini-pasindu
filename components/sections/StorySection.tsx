@@ -9,21 +9,21 @@ const storyItems = [
   {
     id: 0,
     chapter: "Chapter I",
-    title: "How We Met",
-    subtitle: "2012",
-    content: "We met in 2012, 14 years ago. What began as friendship slowly grew into deep love, trust, and a lifelong bond.",
+    title: "The Beginning",
+    subtitle: "February 2020",
+    content: "We first connected through a simple message that turned into something special. What started as a friendship quickly grew into a meaningful connection.",
     icon: Stars,
-    color: "#ff4d6d",
-    gradient: "from-[#ff4d6d]/10 to-[#ffb3c1]/20",
-    accentBg: "bg-[#ff4d6d]",
-    tag: "2012",
+    color: "#5D8AA8",
+    gradient: "from-[#5D8AA8]/10 to-[#A8DADC]/20",
+    accentBg: "bg-[#5D8AA8]",
+    tag: "2020",
   },
   {
     id: 1,
     chapter: "Chapter II",
-    title: "Years Together",
-    subtitle: "14 Years of Love",
-    content: "Over the years, we supported each other through every season of life. Today, with grateful hearts, we are ready to begin our forever as husband and wife.",
+    title: "Falling in Love",
+    subtitle: "April 6th, 2020",
+    content: "As days passed, our bond deepened, and on April 6th, 2020, we began our journey together — a moment that changed our lives forever.",
     icon: BookHeart,
     color: "#c084fc",
     gradient: "from-[#c084fc]/10 to-[#e9d5ff]/20",
@@ -33,26 +33,38 @@ const storyItems = [
   {
     id: 2,
     chapter: "Chapter III",
-    title: "The Promise",
-    subtitle: "A Sacred Yes",
-    content: "With prayer and joy, we said yes to this new chapter. Your love and blessings make this day even more meaningful.",
+    title: "Journey Together",
+    subtitle: "Growing Together",
+    content: "From shared laughter to unforgettable memories, we grew together through every moment, building a relationship filled with love, trust, and understanding.",
     icon: Camera,
     color: "#f59e42",
     gradient: "from-[#f59e42]/10 to-[#fde68a]/20",
     accentBg: "bg-[#f59e42]",
-    tag: "Promise",
+    tag: "Growth",
   },
   {
     id: 3,
     chapter: "Chapter IV",
-    title: "Forever Begins",
-    subtitle: "Our Wedding Day",
-    content: "Now we celebrate our wedding day with the people we love. Thank you for being part of our story.",
+    title: "Distance & Challenges",
+    subtitle: "Staying Strong",
+    content: "Distance became a part of our journey, but it never weakened us. Through calls, messages, and endless support, we stayed strong and held onto each other.",
+    icon: Heart,
+    color: "#ff4d6d",
+    gradient: "from-[#ff4d6d]/10 to-[#ffb3c1]/20",
+    accentBg: "bg-[#ff4d6d]",
+    tag: "Strong",
+  },
+  {
+    id: 4,
+    chapter: "Chapter V",
+    title: "Australia",
+    subtitle: "A New Chapter",
+    content: "Life brought us to Australia, opening a new chapter in our story. Even through distance and change, our love remained constant — growing stronger every day.",
     icon: PartyPopper,
     color: "#10b981",
     gradient: "from-[#10b981]/10 to-[#a7f3d0]/20",
     accentBg: "bg-[#10b981]",
-    tag: "Forever",
+    tag: "Home",
   },
 ];
 
@@ -81,21 +93,21 @@ export default function StorySection() {
   return (
     <section
       ref={ref}
-      className="relative px-4 sm:px-6 lg:px-8 py-16 md:py-20 overflow-hidden bg-[#faf7f2]"
+      className="relative px-4 sm:px-6 lg:px-8 py-16 md:py-20 overflow-hidden bg-[#E0F7FA]"
       style={{ minHeight: 'auto' }}
     >
       {/* ── Subtle background texture ── */}
       <div
         className="absolute inset-0 opacity-20 pointer-events-none"
         style={{
-          backgroundImage: `radial-gradient(circle, #ff8fa3 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(circle, #5D8AA8 1px, transparent 1px)`,
           backgroundSize: '36px 36px',
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#faf7f2] via-transparent to-[#faf7f2] pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#E0F7FA] via-transparent to-[#E0F7FA] pointer-events-none" />
 
       {/* Decorative watermark shape */}
-      <div className="absolute bottom-0 right-0 h-48 w-48 select-none rounded-full bg-[radial-gradient(circle,rgba(255,143,163,0.22),transparent_72%)] opacity-40 blur-sm md:h-72 md:w-72 pointer-events-none" />
+      <div className="absolute bottom-0 right-0 h-48 w-48 select-none rounded-full bg-[radial-gradient(circle,rgba(93,138,168,0.22),transparent_72%)] opacity-40 blur-sm md:h-72 md:w-72 pointer-events-none" />
 
       <div className="relative z-10 max-w-5xl mx-auto">
 
@@ -107,16 +119,16 @@ export default function StorySection() {
           className="text-center mb-10 md:mb-12"
         >
           <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-md border-2 border-white shadow-md rounded-full px-5 py-2 mb-5">
-            <Heart className="w-4 h-4 text-[#ff8fa3] fill-[#ff8fa3]" />
-            <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#ff8fa3]">Our Love Story</span>
-            <Heart className="w-4 h-4 text-[#ff8fa3] fill-[#ff8fa3]" />
+            <Heart className="w-4 h-4 text-[#5D8AA8] fill-[#5D8AA8]" />
+            <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#5D8AA8]">Our Love Story</span>
+            <Heart className="w-4 h-4 text-[#5D8AA8] fill-[#5D8AA8]" />
           </div>
-          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#4a3b3c] leading-tight">
+          <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#2C3E50] leading-tight">
             Written in the{' '}
-            <span className="italic text-[#ff4d6d] relative inline-block">
+            <span className="italic text-[#5D8AA8] relative inline-block">
               Stars
               <svg className="absolute -bottom-1 left-0 w-full" viewBox="0 0 100 8" preserveAspectRatio="none">
-                <path d="M0 6 Q25 2 50 6 Q75 10 100 6" stroke="#ff8fa3" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+                <path d="M0 6 Q25 2 50 6 Q75 10 100 6" stroke="#5D8AA8" strokeWidth="2.5" fill="none" strokeLinecap="round" />
               </svg>
             </span>
           </h2>
@@ -143,11 +155,11 @@ export default function StorySection() {
               >
                 <div
                   className="w-2 h-2 rounded-full shrink-0 transition-all"
-                  style={{ backgroundColor: active === i ? s.color : '#d1a0aa' }}
+                  style={{ backgroundColor: active === i ? s.color : '#A8DADC' }}
                 />
                 <div>
-                  <p className="text-[9px] font-bold uppercase tracking-wider text-[#c0a0a8]">{s.chapter}</p>
-                  <p className={`text-[11px] font-semibold leading-tight transition-colors ${active === i ? 'text-[#4a3b3c]' : 'text-[#9a7a7e]'}`}>
+                  <p className="text-[9px] font-bold uppercase tracking-wider text-[#5D8AA8]/70">{s.chapter}</p>
+                  <p className={`text-[11px] font-semibold leading-tight transition-colors ${active === i ? '#2C3E50' : '#5D8AA8'}`}>
                     {s.title}
                   </p>
                 </div>
@@ -188,9 +200,9 @@ export default function StorySection() {
                   {/* Top row */}
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#c0a0a8]">{item.chapter}</span>
-                      <h3 className="font-serif text-3xl md:text-4xl text-[#4a3b3c] mt-1 leading-tight">{item.title}</h3>
-                      <p className="text-sm font-semibold text-[#9a7a7e] mt-1">{item.subtitle}</p>
+                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#5D8AA8]/70">{item.chapter}</span>
+                      <h3 className="font-serif text-3xl md:text-4xl text-[#2C3E50] mt-1 leading-tight">{item.title}</h3>
+                      <p className="text-sm font-semibold text-[#5D8AA8]/60 mt-1">{item.subtitle}</p>
                     </div>
                     {/* Icon bubble */}
                     <div
@@ -202,7 +214,7 @@ export default function StorySection() {
                   </div>
 
                   {/* Story text */}
-                  <p className="text-[#6e5457] text-base md:text-lg leading-relaxed font-medium flex-1 flex items-center">
+                  <p className="text-[#2C3E50]/80 text-base md:text-lg leading-relaxed font-medium flex-1 flex items-center">
                     {item.content}
                   </p>
 
@@ -244,13 +256,13 @@ export default function StorySection() {
               onClick={prev}
               className="hidden md:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 bg-white/80 hover:bg-white backdrop-blur-sm rounded-full items-center justify-center shadow-md border border-white/80 transition-all hover:scale-110"
             >
-              <ChevronLeft className="w-5 h-5 text-[#4a3b3c]" />
+              <ChevronLeft className="w-5 h-5 text-[#2C3E50]" />
             </button>
             <button
               onClick={next}
               className="hidden md:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 bg-white/80 hover:bg-white backdrop-blur-sm rounded-full items-center justify-center shadow-md border border-white/80 transition-all hover:scale-110"
             >
-              <ChevronRight className="w-5 h-5 text-[#4a3b3c]" />
+              <ChevronRight className="w-5 h-5 text-[#2C3E50]" />
             </button>
           </div>
 

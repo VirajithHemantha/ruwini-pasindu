@@ -18,7 +18,7 @@ export default function CountdownSection() {
     triggerOnce: true,
   });
 
-  const targetDate = useMemo(() => new Date('2026-05-30T10:30:00').getTime(), []);
+  const targetDate = useMemo(() => new Date('2026-05-23T15:00:00').getTime(), []);
 
   const getTimeLeft = (): TimeLeft => {
     const now = new Date().getTime();
@@ -65,7 +65,7 @@ export default function CountdownSection() {
   return (
     <section
       ref={ref}
-      className="relative overflow-hidden bg-[linear-gradient(180deg,#fff8ee_0%,#fff2df_45%,#fbe8d4_100%)] px-4 py-24 sm:px-6 lg:px-8 md:py-32"
+      className="relative overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#E0F7FA_45%,#B2EBF2_100%)] px-4 py-24 sm:px-6 lg:px-8 md:py-32"
     >
       {/* Premium Atmosphere */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -130,17 +130,17 @@ export default function CountdownSection() {
         >
           <motion.div
             whileHover={{ scale: 1.04 }}
-            className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#dca86f]/45 bg-white/70 px-5 py-2.5 shadow-[0_10px_30px_rgba(214,153,107,0.18)] backdrop-blur-md"
+            className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#5D8AA8]/45 bg-white/70 px-5 py-2.5 shadow-[0_10px_30px_rgba(93,138,168,0.18)] backdrop-blur-md"
           >
-            <Sparkles className="h-4 w-4 text-[#bf7a4e]" />
-            <span className="text-xs font-bold uppercase tracking-[0.24em] text-[#bf7a4e] sm:text-sm">
+            <Sparkles className="h-4 w-4 text-[#5D8AA8]" />
+            <span className="text-xs font-bold uppercase tracking-[0.24em] text-[#5D8AA8] sm:text-sm">
               The Big Day Approaches
             </span>
-            <Sparkles className="h-4 w-4 text-[#bf7a4e]" />
+            <Sparkles className="h-4 w-4 text-[#5D8AA8]" />
           </motion.div>
 
-          <h2 className="font-serif text-4xl font-medium tracking-tight text-[#4a332f] sm:text-5xl md:text-7xl">
-            Counting Down to <span className="relative inline-block text-[#bd6f56]">
+          <h2 className="font-serif text-4xl font-medium tracking-tight text-[#2C3E50] sm:text-5xl md:text-7xl">
+            Counting Down to <span className="relative inline-block text-[#5D8AA8]">
               Forever
               <motion.svg className="absolute -bottom-2 md:-bottom-4 left-0 w-full"
                 viewBox="0 0 100 20" preserveAspectRatio="none"
@@ -151,7 +151,7 @@ export default function CountdownSection() {
                 <motion.path
                   d="M0 10 Q 25 20, 50 10 T 100 10"
                   fill="none"
-                  stroke="#d79c74"
+                  stroke="#A8DADC"
                   strokeWidth="4"
                   strokeLinecap="round"
                 />
@@ -159,8 +159,8 @@ export default function CountdownSection() {
             </span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#7a5f57] sm:text-lg">
-            Every second brings us closer to our blessed wedding day. We cannot wait to celebrate this grace-filled moment with you.
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#2C3E50]/80 sm:text-lg">
+            Every second brings us closer to our beautiful beach wedding day. We cannot wait to celebrate this special moment with you.
           </p>
         </motion.div>
 
@@ -180,17 +180,17 @@ export default function CountdownSection() {
               whileHover={{ y: -8, scale: 1.02 }}
               className="group relative"
             >
-              <div className="relative overflow-hidden rounded-[1.8rem] border border-[#f1dfc9] bg-[linear-gradient(160deg,rgba(255,255,255,0.92)_0%,rgba(255,244,230,0.82)_100%)] p-5 shadow-[0_12px_30px_rgba(194,133,92,0.15)] transition-all duration-300 group-hover:shadow-[0_20px_45px_rgba(194,133,92,0.24)] md:p-7">
+              <div className="relative overflow-hidden rounded-[1.8rem] border border-[#B2EBF2]/40 bg-[linear-gradient(160deg,rgba(255,255,255,0.95)_0%,rgba(224,247,250,0.85)_100%)] p-5 shadow-[0_12px_30px_rgba(93,138,168,0.15)] transition-all duration-300 group-hover:shadow-[0_20px_45px_rgba(93,138,168,0.24)] md:p-7">
                 <div className="absolute inset-0 opacity-[0.15]"
                   style={{
                     backgroundImage:
-                      'linear-gradient(rgba(216,150,103,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(216,150,103,0.5) 1px, transparent 1px)',
+                      'linear-gradient(rgba(93,138,168,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(93,138,168,0.5) 1px, transparent 1px)',
                     backgroundSize: '24px 24px',
                   }}
                 />
 
-                <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full border border-[#dca57f]/40" />
-                <div className="absolute -left-6 -bottom-6 h-16 w-16 rounded-full border border-[#dca57f]/25" />
+                <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full border border-[#5D8AA8]/40" />
+                <div className="absolute -left-6 -bottom-6 h-16 w-16 rounded-full border border-[#5D8AA8]/25" />
 
                 <div className="relative z-10 flex flex-col items-center justify-center text-center">
                   <div className="relative flex h-[64px] w-full items-center justify-center overflow-hidden sm:h-[78px] md:h-[96px]">
@@ -206,15 +206,15 @@ export default function CountdownSection() {
                           damping: 24,
                           mass: 1
                         }}
-                        className="absolute font-serif text-5xl font-semibold text-[#513933] drop-shadow-[0_2px_8px_rgba(121,80,59,0.25)] sm:text-6xl md:text-7xl"
+                        className="absolute font-serif text-5xl font-semibold text-[#2C3E50] drop-shadow-[0_2px_8px_rgba(93,138,168,0.25)] sm:text-6xl md:text-7xl"
                       >
                         {String(item.value).padStart(2, '0')}
                       </motion.span>
                     </AnimatePresence>
                   </div>
 
-                  <div className="mt-3 rounded-full border border-[#e8c9aa] bg-white/75 px-3 py-1.5 shadow-sm md:mt-5">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#b67852] md:text-xs">
+                  <div className="mt-3 rounded-full border border-[#5D8AA8]/30 bg-white/75 px-3 py-1.5 shadow-sm md:mt-5">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#5D8AA8] md:text-xs">
                       {item.label}
                     </p>
                   </div>

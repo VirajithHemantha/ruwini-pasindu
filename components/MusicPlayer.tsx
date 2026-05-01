@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const SONG_SRC = '/paulyudin-wedding-485932.mp3';
+const SONG_SRC = '/datha-dara-naada-gama-various-artists.mp3';
 
 export default function MusicPlayer() {
     const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -81,8 +81,7 @@ export default function MusicPlayer() {
                         initial={{ opacity: 0, x: 20, scale: 0.8 }}
                         animate={{ opacity: 1, x: 0, scale: 1 }}
                         exit={{ opacity: 0, x: 20, scale: 0.8 }}
-                        className="bg-white/90 backdrop-blur-md border border-[#D4AF37]/30 rounded-full px-4 py-2 shadow-xl flex items-center gap-2 mb-2"
-                        style={{ borderColor: 'rgba(212, 175, 55, 0.3)' }}
+                        className="bg-white/90 backdrop-blur-md border border-[#5D8AA8]/30 rounded-full px-4 py-2 shadow-xl flex items-center gap-2 mb-2"
                     >
                         <motion.span
                             animate={{ scale: [1, 1.2, 1] }}
@@ -91,7 +90,7 @@ export default function MusicPlayer() {
                         >
                             🎵
                         </motion.span>
-                        <span className="text-[11px] font-medium text-[#8B735B] uppercase tracking-wider">
+                        <span className="text-[11px] font-medium text-[#2C3E50] uppercase tracking-wider">
                             Tap for Wedding Music
                         </span>
                     </motion.div>
@@ -103,9 +102,9 @@ export default function MusicPlayer() {
                 onClick={toggle}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
-                className="pointer-events-auto relative w-14 h-14 rounded-full flex items-center justify-center shadow-[0_10px_30px_rgba(212,175,55,0.4)] border-2 border-white group"
+                className="pointer-events-auto relative w-14 h-14 rounded-full flex items-center justify-center shadow-[0_10px_30px_rgba(93,138,168,0.3)] border-2 border-white group"
                 style={{
-                    background: 'linear-gradient(135deg, #D4AF37 0%, #B8860B 100%)',
+                    background: 'linear-gradient(135deg, #5D8AA8 0%, #2C3E50 100%)',
                 }}
                 aria-label={isPlaying ? 'Pause music' : 'Play music'}
             >
@@ -113,16 +112,14 @@ export default function MusicPlayer() {
                 {isPlaying && (
                     <>
                         <motion.div
-                            className="absolute inset-0 rounded-full border border-[#D4AF37]/40"
+                            className="absolute inset-0 rounded-full border border-[#5D8AA8]/40"
                             animate={{ scale: [1, 1.8], opacity: [0.5, 0] }}
                             transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }}
-                            style={{ borderColor: 'rgba(212, 175, 55, 0.4)' }}
                         />
                         <motion.div
-                            className="absolute inset-0 rounded-full border border-[#D4AF37]/40"
+                            className="absolute inset-0 rounded-full border border-[#5D8AA8]/40"
                             animate={{ scale: [1, 1.4], opacity: [0.5, 0] }}
                             transition={{ duration: 2, repeat: Infinity, ease: "easeOut", delay: 0.5 }}
-                            style={{ borderColor: 'rgba(212, 175, 55, 0.4)' }}
                         />
                     </>
                 )}
@@ -168,7 +165,7 @@ export default function MusicPlayer() {
                 <motion.div
                     animate={isPlaying ? { scale: [1, 1.5, 1], opacity: [0.8, 1, 0.8] } : { scale: 1 }}
                     transition={{ duration: 1.5, repeat: Infinity }}
-                    className={`absolute top-0 right-0 w-3 h-3 rounded-full border-2 border-white ${isPlaying ? 'bg-green-400' : 'bg-red-400'}`}
+                    className={`absolute top-0 right-0 w-3 h-3 rounded-full border-2 border-white ${isPlaying ? 'bg-[#A8E4A0]' : 'bg-red-400'}`}
                 />
             </motion.button>
         </div>
