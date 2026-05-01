@@ -9,12 +9,20 @@ interface IntroVideoProps {
 }
 
 export default function IntroVideo({ onComplete }: IntroVideoProps) {
-  const [isMuted, setIsMuted] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
   const [showContent, setShowContent] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => setShowContent(true), 800);
+    
+    // Explicitly play video to handle mobile auto-play policies
+    if (videoRef.current) {
+      videoRef.current.play().catch(error => {
+        console.log("Video auto-play was prevented. This is normal if user hasn't interacted yet.", error);
+      });
+    }
+
     return () => clearTimeout(timer);
   }, []);
 
