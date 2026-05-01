@@ -9,7 +9,7 @@ interface IntroVideoProps {
 }
 
 export default function IntroVideo({ onComplete }: IntroVideoProps) {
-  const [isMuted, setIsMuted] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
   const [showContent, setShowContent] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -18,8 +18,14 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
     
     // Explicitly play video to handle mobile auto-play policies
     if (videoRef.current) {
+      // Attempt to play with sound first
       videoRef.current.play().catch(error => {
-        console.log("Video auto-play was prevented. This is normal if user hasn't interacted yet.", error);
+        console.log("Audio auto-play blocked, falling back to muted playback.");
+        if (videoRef.current) {
+          videoRef.current.muted = true;
+          setIsMuted(true);
+          videoRef.current.play().catch(e => console.error("Playback failed even when muted:", e));
+        }
       });
     }
 

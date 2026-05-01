@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const SONG_SRC = '/datha-dara-naada-gama-various-artists.mp3';
 
-export default function MusicPlayer() {
+export default function MusicPlayer({ isEnabled = false }: { isEnabled?: boolean }) {
     const audioRef = useRef<HTMLAudioElement | null>(null);
     const [isPlaying, setIsPlaying] = useState(false);
     const [mounted, setMounted] = useState(false);
@@ -18,7 +18,17 @@ export default function MusicPlayer() {
         audio.volume = 0.4;
         audioRef.current = audio;
 
-        // Attempt autoplay
+        return () => {
+            audio.pause();
+            audio.src = '';
+        };
+    }, []);
+
+    // Handle playback when enabled
+    useEffect(() => {
+        const audio = audioRef.current;
+        if (!audio || !isEnabled) return;
+
         const playAudio = () => {
             audio.play()
                 .then(() => {
@@ -51,12 +61,7 @@ export default function MusicPlayer() {
         };
 
         playAudio();
-
-        return () => {
-            audio.pause();
-            audio.src = '';
-        };
-    }, []);
+    }, [isEnabled]);
 
     const toggle = useCallback(() => {
         const audio = audioRef.current;

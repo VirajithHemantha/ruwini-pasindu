@@ -22,7 +22,7 @@ export default function Home() {
   return (
     <div className="relative w-full overflow-x-hidden bg-background">
       {/* Persistent floating music player */}
-      <MusicPlayer />
+      <MusicPlayer isEnabled={isOpened} />
 
       {!isOpened ? (
         <IntroVideo onComplete={() => setIsOpened(true)} />
