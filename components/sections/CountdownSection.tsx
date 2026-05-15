@@ -114,7 +114,7 @@ export default function CountdownSection() {
             Counting Down to <br />
             <span className="relative inline-block text-[#F67280]">
               OUR BIG DAY
-              <motion.svg className="absolute -bottom-2 md:-bottom-4 left-0 w-full"
+              <motion.svg className="absolute -bottom-4 md:-bottom-6 left-0 w-full h-3 md:h-4"
                 viewBox="0 0 100 20" preserveAspectRatio="none"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={inView ? { pathLength: 1, opacity: 1 } : {}}
