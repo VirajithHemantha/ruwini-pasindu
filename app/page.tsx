@@ -8,6 +8,7 @@ import CeremonyDetails from '@/components/sections/CeremonyDetails';
 import CountdownSection from '@/components/sections/CountdownSection';
 import VenueLocation from '@/components/sections/VenueLocation';
 import BlessingsSection from '@/components/sections/BlessingsSection';
+import GallerySection from '@/components/sections/GallerySection';
 import FooterSection from '@/components/sections/FooterSection';
 import MusicPlayer from '@/components/MusicPlayer';
 
@@ -34,6 +35,7 @@ export default function Home() {
           <CountdownSection />
           <VenueLocation />
           <BlessingsSection />
+          <GallerySection />
           <FooterSection />
         </>
       )}

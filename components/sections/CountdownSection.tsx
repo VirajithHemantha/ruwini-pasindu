@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { useEffect, useMemo, useState } from 'react';
 import { Heart, Stars, Sparkles } from 'lucide-react';
+import Image from 'next/image';
 
 interface TimeLeft {
   days: number;
@@ -65,60 +66,30 @@ export default function CountdownSection() {
   return (
     <section
       ref={ref}
-      className="relative overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#E0F7FA_45%,#B2EBF2_100%)] px-4 py-24 sm:px-6 lg:px-8 md:py-32"
+      className="relative overflow-hidden px-4 py-24 sm:px-6 lg:px-8 md:py-32"
     >
-      {/* Premium Atmosphere */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <motion.div
-          animate={{ x: [0, 60, 0], y: [0, 30, 0], scale: [1, 1.12, 1] }}
-          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -left-[12%] top-[-8%] h-[50vw] w-[50vw] rounded-full bg-gradient-to-br from-[#f9c9d2] to-[#ffe9c7] opacity-70 blur-[110px]"
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/new/ChatGPT Image May 15, 2026, 08_51_14 PM.png"
+          alt="Countdown Background"
+          fill
+          className="object-cover"
+          priority
         />
-        <motion.div
-          animate={{ x: [0, -45, 0], y: [0, -45, 0], scale: [1, 1.18, 1] }}
-          transition={{ duration: 19, repeat: Infinity, ease: 'easeInOut', delay: 1.8 }}
-          className="absolute -right-[10%] top-[32%] h-[42vw] w-[42vw] rounded-full bg-gradient-to-tl from-[#e8dafd] to-[#fde3eb] opacity-60 blur-[110px]"
-        />
-        <motion.div
-          animate={{ x: [0, 24, 0], y: [0, -35, 0] }}
-          transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-          className="absolute bottom-[-20%] left-[18%] h-[44vw] w-[44vw] rounded-full bg-[#fdd7df] opacity-45 blur-[110px]"
-        />
+        <div className="absolute inset-0 bg-white/15" />
+      </div>
 
+      {/* Premium Atmosphere (Removed the gradients to let bg shine) */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
-          className="absolute inset-0 opacity-[0.18]"
+          className="absolute inset-0 opacity-[0.05]"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 12px 12px, rgba(185,127,86,0.35) 1px, transparent 1px)',
+              'radial-gradient(circle at 12px 12px, var(--sunset-gold) 1px, transparent 1px)',
             backgroundSize: '36px 36px',
           }}
         />
-      </div>
-
-      {/* Floating Ornaments */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        {floatingHearts.map((heart) => (
-          <motion.div
-            key={heart.id}
-            className="absolute text-[#c9788a]/40"
-            style={{ left: heart.left, top: heart.top }}
-            animate={{
-              y: [0, -90, 0],
-              x: [0, Math.random() * 30 - 15, 0],
-              rotate: [0, Math.random() * 360, 0],
-              opacity: [0, 0.45, 0],
-              scale: [0.5, 1.2, 0.5]
-            }}
-            transition={{
-              duration: heart.duration,
-              delay: heart.delay,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          >
-            <Heart size={heart.size} fill="currentColor" />
-          </motion.div>
-        ))}
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl">
@@ -130,18 +101,19 @@ export default function CountdownSection() {
         >
           <motion.div
             whileHover={{ scale: 1.04 }}
-            className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#5D8AA8]/45 bg-white/70 px-5 py-2.5 shadow-[0_10px_30px_rgba(93,138,168,0.18)] backdrop-blur-md"
+            className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/30 px-5 py-2.5 shadow-lg backdrop-blur-md"
           >
-            <Sparkles className="h-4 w-4 text-[#5D8AA8]" />
-            <span className="text-xs font-bold uppercase tracking-[0.24em] text-[#5D8AA8] sm:text-sm">
+            <Sparkles className="h-4 w-4 text-[#F67280]" />
+            <span className="text-xs font-bold uppercase tracking-[0.24em] text-[#5D4037] sm:text-sm">
               The Big Day Approaches
             </span>
-            <Sparkles className="h-4 w-4 text-[#5D8AA8]" />
+            <Sparkles className="h-4 w-4 text-[#F67280]" />
           </motion.div>
 
-          <h2 className="font-serif text-4xl font-medium tracking-tight text-[#2C3E50] sm:text-5xl md:text-7xl">
-            Counting Down to <span className="relative inline-block text-[#5D8AA8]">
-              Forever
+          <h2 className="font-serif text-4xl font-medium tracking-tight text-[#5D4037] sm:text-5xl md:text-7xl uppercase">
+            Counting Down to <br />
+            <span className="relative inline-block text-[#F67280]">
+              OUR BIG DAY
               <motion.svg className="absolute -bottom-2 md:-bottom-4 left-0 w-full"
                 viewBox="0 0 100 20" preserveAspectRatio="none"
                 initial={{ pathLength: 0, opacity: 0 }}
@@ -151,7 +123,7 @@ export default function CountdownSection() {
                 <motion.path
                   d="M0 10 Q 25 20, 50 10 T 100 10"
                   fill="none"
-                  stroke="#A8DADC"
+                  stroke="var(--sunset-peach)"
                   strokeWidth="4"
                   strokeLinecap="round"
                 />
@@ -159,13 +131,13 @@ export default function CountdownSection() {
             </span>
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#2C3E50]/80 sm:text-lg">
-            Every second brings us closer to our beautiful beach wedding day. We cannot wait to celebrate this special moment with you.
+          <p className="mx-auto mt-8 max-w-2xl text-xs uppercase tracking-[0.35em] text-[#5D4037]/70">
+            We can't wait to celebrate with you!
           </p>
         </motion.div>
 
-        <div className="rounded-[2rem] border border-[#e7c5a0]/40 bg-white/55 p-4 shadow-[0_20px_70px_rgba(177,120,84,0.18)] backdrop-blur-xl sm:p-6 md:p-8">
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
+        <div className="rounded-[2.5rem] border border-white/40 bg-white/10 p-4 shadow-2xl backdrop-blur-xl sm:p-6 md:p-10">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
           {countdownItems.map((item, index) => (
             <motion.div
               key={item.label}
@@ -180,41 +152,25 @@ export default function CountdownSection() {
               whileHover={{ y: -8, scale: 1.02 }}
               className="group relative"
             >
-              <div className="relative overflow-hidden rounded-[1.8rem] border border-[#B2EBF2]/40 bg-[linear-gradient(160deg,rgba(255,255,255,0.95)_0%,rgba(224,247,250,0.85)_100%)] p-5 shadow-[0_12px_30px_rgba(93,138,168,0.15)] transition-all duration-300 group-hover:shadow-[0_20px_45px_rgba(93,138,168,0.24)] md:p-7">
-                <div className="absolute inset-0 opacity-[0.15]"
-                  style={{
-                    backgroundImage:
-                      'linear-gradient(rgba(93,138,168,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(93,138,168,0.5) 1px, transparent 1px)',
-                    backgroundSize: '24px 24px',
-                  }}
-                />
-
-                <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full border border-[#5D8AA8]/40" />
-                <div className="absolute -left-6 -bottom-6 h-16 w-16 rounded-full border border-[#5D8AA8]/25" />
-
+              <div className="relative overflow-hidden rounded-[2rem] border border-white/50 bg-white/40 p-6 shadow-xl transition-all duration-300 md:p-10">
                 <div className="relative z-10 flex flex-col items-center justify-center text-center">
                   <div className="relative flex h-[64px] w-full items-center justify-center overflow-hidden sm:h-[78px] md:h-[96px]">
                     <AnimatePresence mode="popLayout">
                       <motion.span
                         key={item.value}
-                        initial={{ y: 40, opacity: 0, scale: 0.65 }}
-                        animate={{ y: 0, opacity: 1, scale: 1 }}
-                        exit={{ y: -40, opacity: 0, scale: 0.65 }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 370,
-                          damping: 24,
-                          mass: 1
-                        }}
-                        className="absolute font-serif text-5xl font-semibold text-[#2C3E50] drop-shadow-[0_2px_8px_rgba(93,138,168,0.25)] sm:text-6xl md:text-7xl"
+                        initial={{ y: 40, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        exit={{ y: -40, opacity: 0 }}
+                        transition={{ duration: 0.5 }}
+                        className="absolute font-serif text-5xl font-light text-[#5D4037] sm:text-6xl md:text-7xl"
                       >
                         {String(item.value).padStart(2, '0')}
                       </motion.span>
                     </AnimatePresence>
                   </div>
 
-                  <div className="mt-3 rounded-full border border-[#5D8AA8]/30 bg-white/75 px-3 py-1.5 shadow-sm md:mt-5">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#5D8AA8] md:text-xs">
+                  <div className="mt-4 border-t border-[#5D4037]/10 pt-4 w-full">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#8D6E63] md:text-xs">
                       {item.label}
                     </p>
                   </div>
@@ -231,14 +187,11 @@ export default function CountdownSection() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1, delay: 0.8 }}
         >
-          <div className="flex items-center gap-3 text-[#bd6f56]">
-            <Stars size={14} className="animate-pulse" />
-            <Heart size={15} className="animate-bounce" fill="currentColor" />
-            <span className="font-serif italic text-lg text-[#7c625a] sm:text-xl">
-              Can't wait to see you there!
+          <div className="flex flex-col items-center gap-4">
+            <Heart size={24} className="text-[#F67280] animate-pulse fill-current" />
+            <span className="font-serif italic text-xl text-[#5D4037] sm:text-2xl text-center max-w-md leading-relaxed px-4">
+              "Love, laughter & a lifetime of adventures together"
             </span>
-            <Heart size={15} className="animate-bounce" fill="currentColor" style={{ animationDelay: '200ms' }} />
-            <Stars size={14} className="animate-pulse" />
           </div>
         </motion.div>
       </div>

@@ -5,39 +5,31 @@
 
 /* Premium Sri Lankan Kandyan Wedding Theme */
 :root {
-  /* Primary Colors - Royal Maroon & Gold */
-  --maroon-dark: #7A1E1E;
-  --maroon-light: #A82C2C;
-  --gold-primary: #C9A227;
+  /* Sunset Shores Palette */
+  --sunset-peach: #F8B195;
+  --sunset-orange: #F67280;
+  --sunset-gold: #E3A869;
+  --seafoam-light: #C06C84; /* Adjusted to complement peach */
+  --sea-turquoise: #66D2D6;
   --gold-accent: #D4AF37;
-  --ivory: #F5E6C8;
-  --cream: #FAF6F0;
+  --warm-cream: #FFF5E1;
   --white: #FFFFFF;
-  --text-dark: #1A1A1A;
-  --text-muted: #6B6B6B;
-  --border-light: #E8DCC8;
+  --text-deep: #5D4037;
+  --text-muted: #8D6E63;
+  --border-glass: rgba(255, 255, 255, 0.4);
   
-  /* Design System */
-  --background: var(--cream);
-  --foreground: var(--text-dark);
-  --card: var(--white);
-  --card-foreground: var(--text-dark);
-  --popover: var(--ivory);
-  --popover-foreground: var(--text-dark);
-  --primary: var(--maroon-dark);
+  /* Design System Mapping */
+  --background: var(--warm-cream);
+  --foreground: var(--text-deep);
+  --card: rgba(255, 255, 255, 0.6);
+  --card-foreground: var(--text-deep);
+  --primary: var(--sunset-orange);
   --primary-foreground: var(--white);
-  --secondary: var(--gold-primary);
-  --secondary-foreground: var(--text-dark);
-  --muted: var(--text-muted);
-  --muted-foreground: var(--ivory);
-  --accent: var(--maroon-light);
-  --accent-foreground: var(--white);
-  --destructive: #DC2626;
-  --destructive-foreground: var(--white);
-  --border: var(--border-light);
-  --input: var(--white);
-  --ring: var(--gold-primary);
-  --radius: 0.5rem;
+  --secondary: var(--sunset-gold);
+  --secondary-foreground: var(--text-deep);
+  --accent: var(--sea-turquoise);
+  --border: var(--border-glass);
+  --radius: 1.5rem;
 }
 
 @theme inline {
@@ -214,6 +206,36 @@
 
 .animate-fade-in-up {
   animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.glass {
+  @apply bg-white/30 backdrop-blur-md border border-white/40 shadow-[0_8px_32px_0_rgba(248,177,149,0.1)];
+}
+
+.glass-card {
+  @apply bg-white/40 backdrop-blur-lg border border-white/50 shadow-xl;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
+}
+
+.text-gradient-gold {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#D4AF37] via-[#F8B195] to-[#D4AF37];
+}
+
+.bg-sunset-gradient {
+  background: linear-gradient(180deg, #F8B195 0%, #F67280 50%, #C06C84 100%);
+}
+
+.tropical-shadow {
+  filter: drop-shadow(0 10px 15px rgba(248,177,149,0.3));
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.animate-wave {
+  animation: wave 10s ease-in-out infinite;
 }
 
 .scroll-smooth {

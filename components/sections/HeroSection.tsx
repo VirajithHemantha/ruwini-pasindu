@@ -2,7 +2,8 @@
 
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Cross, Heart, Sparkles } from 'lucide-react';
+import { Heart, Sparkles, Navigation } from 'lucide-react';
+import Image from 'next/image';
 
 export default function HeroSection() {
   const { ref, inView } = useInView({ threshold: 0.05, triggerOnce: true });
@@ -10,78 +11,86 @@ export default function HeroSection() {
   return (
     <section
       ref={ref}
-      className="relative min-h-[100svh] w-full overflow-hidden"
+      className="relative min-h-[100svh] w-full overflow-hidden flex flex-col items-center justify-start sm:justify-center"
     >
-      <div
-        className="absolute inset-0 bg-[linear-gradient(135deg,#E0F7FA_0%,#B2EBF2_50%,#80DEEA_100%)]"
-      />
-
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.42)_0%,rgba(255,255,255,0.58)_55%,rgba(255,255,255,0.82)_100%)]" />
-
-      <div className="pointer-events-none absolute inset-0 opacity-[0.16] mix-blend-multiply">
-        <div
-          className="h-full w-full"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(93,138,168,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(93,138,168,0.25) 1px, transparent 1px)',
-            backgroundSize: '52px 52px',
-          }}
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/new/ChatGPT Image May 15, 2026, 08_42_29 PM.png"
+          alt="Sunset Beach"
+          fill
+          className="object-cover"
+          priority
         />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/5 via-transparent to-[#F8B195]/20" />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col items-center justify-center px-4 pb-16 pt-28 text-center sm:px-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center justify-start sm:justify-center px-4 pb-16 pt-10 sm:pt-12 text-center sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1 }}
-          className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#5D8AA8]/55 bg-white/30 px-5 py-2 backdrop-blur-sm"
+          className="mb-6 mt-2 sm:mt-20"
         >
-          <Sparkles className="h-4 w-4 text-[#5D8AA8]" />
-          <span className="text-[10px] font-semibold uppercase tracking-[0.32em] text-[#5D8AA8] sm:text-xs">
-            Romantic Beach Ceremony
+          <span className="text-[10px] font-semibold uppercase tracking-[0.4em] text-[#5D4037]/80 sm:text-xs">
+            Together with their families
           </span>
-          <Sparkles className="h-4 w-4 text-[#5D8AA8]" />
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1.1, delay: 0.1 }}
-          className="font-serif text-4xl font-light leading-tight tracking-[0.08em] text-[#2C3E50] sm:text-6xl md:text-7xl lg:text-8xl"
+          className="font-serif text-5xl font-light leading-none tracking-[0.05em] text-[#5D4037] sm:text-7xl md:text-8xl flex flex-col sm:block items-center"
         >
-          LISHAN <span className="text-[#5D8AA8]">&amp;</span> OSHADHI
+          LISHAN
+          <span className="text-2xl sm:text-4xl italic mx-2 text-[#F67280]">&amp;</span>
+          OSHADHI
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1, delay: 0.25 }}
-          className="mt-5 max-w-3xl text-sm leading-relaxed text-[#2C3E50]/80 sm:text-base md:text-lg"
+          className="mt-6 max-w-2xl text-xs uppercase tracking-[0.3em] text-[#5D4037]/70 sm:text-sm"
         >
-          With grateful hearts, we invite you to witness our beautiful beach wedding ceremony and celebrate this joyful beginning with our families.
+          Invite you to celebrate their wedding
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 1, delay: 0.4 }}
-          className="mt-8 rounded-3xl border border-[#5D8AA8]/45 bg-white/35 px-6 py-5 backdrop-blur-sm sm:px-10"
+          className="mt-10 flex flex-col items-center gap-4"
         >
-          <p className="text-xs uppercase tracking-[0.28em] text-[#5D8AA8]">Wedding Date</p>
-          <p className="mt-2 font-serif text-2xl text-[#2C3E50] sm:text-3xl tracking-[0.1em]">23 . 05 . 2026</p>
+          <div className="flex items-center gap-6 border-y border-[#5D4037]/20 py-4 px-8">
+             <div className="text-center">
+                <p className="text-[10px] uppercase tracking-widest text-[#8D6E63]">Saturday</p>
+                <p className="font-serif text-3xl text-[#5D4037]">23</p>
+             </div>
+             <div className="h-10 w-px bg-[#5D4037]/20" />
+             <div className="text-center">
+                <p className="text-[10px] uppercase tracking-widest text-[#8D6E63]">May</p>
+                <p className="font-serif text-3xl text-[#5D4037]">2026</p>
+             </div>
+          </div>
+          
+          <div className="flex items-center gap-2 text-[#8D6E63] text-sm mt-2">
+            <Navigation className="h-3 w-3" />
+            <span className="tracking-widest uppercase text-[10px]">Semaphore Beach, South Australia</span>
+          </div>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 1, delay: 0.55 }}
-          className="mt-8 flex items-center gap-3 text-[#5D8AA8]"
-        >
-          <Sparkles className="h-4 w-4" />
-          <Heart className="h-4 w-4 fill-current" />
-          <Sparkles className="h-4 w-4" />
-        </motion.div>
       </div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.8, delay: 0.6 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 glass px-10 py-3 rounded-full text-[#5D4037] text-xs uppercase tracking-[0.3em] font-semibold border-white/60 shadow-lg flex items-center gap-3 whitespace-nowrap"
+      >
+        You are invited <Heart className="h-3 w-3 fill-current text-[#F67280]" />
+      </motion.div>
     </section>
   );
 }

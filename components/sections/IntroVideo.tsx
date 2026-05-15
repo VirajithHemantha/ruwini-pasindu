@@ -86,7 +86,7 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
         className="absolute inset-0 h-full w-full object-cover transition-opacity duration-2000 opacity-80 scale-100"
         style={{ filter: 'brightness(0.9) contrast(1.1)' }}
       >
-        <source src="/Video Project 6.mp4" type="video/mp4" />
+        <source src="/new/Luxury_tropical_wedding_intro_an…_202605152054.mp4" type="video/mp4" />
       </video>
 
       {/* Cinematic Overlays - Dark & Moody to make text pop */}
