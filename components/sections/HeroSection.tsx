@@ -64,17 +64,17 @@ export default function HeroSection() {
           className="mt-10 flex flex-col items-center gap-4"
         >
           <div className="flex items-center gap-6 border-y border-[#5D4037]/20 py-4 px-8">
-             <div className="text-center">
-                <p className="text-[10px] uppercase tracking-widest text-[#8D6E63]">Saturday</p>
-                <p className="font-serif text-3xl text-[#5D4037]">23</p>
-             </div>
-             <div className="h-10 w-px bg-[#5D4037]/20" />
-             <div className="text-center">
-                <p className="text-[10px] uppercase tracking-widest text-[#8D6E63]">May</p>
-                <p className="font-serif text-3xl text-[#5D4037]">2026</p>
-             </div>
+            <div className="text-center">
+              <p className="text-[10px] uppercase tracking-widest text-[#8D6E63]">Saturday</p>
+              <p className="font-serif text-3xl text-[#5D4037]">23</p>
+            </div>
+            <div className="h-10 w-px bg-[#5D4037]/20" />
+            <div className="text-center">
+              <p className="text-[10px] uppercase tracking-widest text-[#8D6E63]">May</p>
+              <p className="font-serif text-3xl text-[#5D4037]">2026</p>
+            </div>
           </div>
-          
+
           <div className="flex items-center gap-2 text-[#8D6E63] text-sm mt-2">
             <Navigation className="h-3 w-3" />
             <span className="tracking-widest uppercase text-[10px]">Semaphore Beach, South Australia</span>
