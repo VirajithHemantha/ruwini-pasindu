@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { MailOpen, Calendar, Clock, MapPin, Sparkles } from 'lucide-react';
@@ -10,6 +11,18 @@ export default function WeddingInviteSection() {
     threshold: 0.15,
     triggerOnce: true,
   });
+
+  const [guestName, setGuestName] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const guest = params.get('g');
+      if (guest) {
+        setGuestName(guest);
+      }
+    }
+  }, []);
 
   return (
     <section
@@ -53,6 +66,52 @@ export default function WeddingInviteSection() {
             <span className="h-px w-12 bg-[#5D4037]/20" />
           </div>
         </motion.div>
+
+        {/* Personalized Guest Invitation Card */}
+        {guestName && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={inView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 1.2, delay: 0.2 }}
+            className="mx-auto max-w-2xl mb-16 text-center"
+          >
+            <div className="relative overflow-hidden rounded-[2.5rem] border border-[#F8B195]/35 bg-white/70 p-8 sm:p-10 shadow-[0_20px_45px_rgba(93,64,55,0.08)] backdrop-blur-md">
+              {/* Luxury Borders */}
+              <div className="absolute inset-3 rounded-[2.1rem] border border-[#F8B195]/20 pointer-events-none" />
+              <div className="absolute inset-4 rounded-[1.9rem] border border-[#5D4037]/5 pointer-events-none" />
+              
+              {/* Corner Ornaments */}
+              <div className="absolute left-6 top-6 h-6 w-6 rounded-tl-md border-l border-t border-[#F8B195]/40 pointer-events-none" />
+              <div className="absolute right-6 top-6 h-6 w-6 rounded-tr-md border-r border-t border-[#F8B195]/40 pointer-events-none" />
+              <div className="absolute bottom-6 left-6 h-6 w-6 rounded-bl-md border-b border-l border-[#F8B195]/40 pointer-events-none" />
+              <div className="absolute bottom-6 right-6 h-6 w-6 rounded-br-md border-b border-r border-[#F8B195]/40 pointer-events-none" />
+
+              <div className="relative z-10 space-y-5">
+                <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#8D6E63] flex items-center justify-center gap-2">
+                  <Sparkles className="h-3.5 w-3.5 text-[#F8B195] animate-pulse" />
+                  A Personal Invitation
+                  <Sparkles className="h-3.5 w-3.5 text-[#F8B195] animate-pulse" />
+                </span>
+                
+                <h3 className="font-serif text-2xl sm:text-3xl text-[#5D4037] font-light leading-snug">
+                  We Cordially Invite
+                </h3>
+                
+                <div className="inline-block relative my-2">
+                  {/* Subtle Glowing Background behind name */}
+                  <div className="absolute -inset-2 rounded-full bg-gradient-to-r from-[#F8B195]/30 via-[#F67280]/20 to-[#F8B195]/30 blur-lg opacity-75 animate-pulse" />
+                  <p className="relative font-serif italic text-3xl sm:text-4xl font-semibold text-[#F67280] bg-white/95 px-8 py-3 rounded-full border border-[#F8B195]/50 shadow-md">
+                    {guestName}
+                  </p>
+                </div>
+                
+                <p className="text-sm leading-relaxed text-[#8D6E63] max-w-md mx-auto pt-2">
+                  to share in our happiness as we exchange vows and begin our new life together.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        )}
 
         {/* Invitation Content Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

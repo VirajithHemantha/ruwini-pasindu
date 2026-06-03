@@ -21,10 +21,19 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
   const [isMuted, setIsMuted] = useState(false);
   const [showContent, setShowContent] = useState(false);
   const [particles, setParticles] = useState<Particle[]>([]);
+  const [guestName, setGuestName] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => setShowContent(true), 800);
+
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const guest = params.get('g');
+      if (guest) {
+        setGuestName(guest);
+      }
+    }
 
     setParticles(
       Array.from({ length: 6 }).map(() => ({
@@ -125,6 +134,18 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
               animate="visible"
               className="flex flex-col items-center max-w-5xl"
             >
+              {/* Personalized Greeting */}
+              {guestName && (
+                <motion.div
+                  variants={itemVariants}
+                  className="mb-8"
+                >
+                  <p className="font-serif italic text-2xl sm:text-4xl text-[#F8B195] tracking-wide font-light drop-shadow-md">
+                    Dear {guestName},
+                  </p>
+                </motion.div>
+              )}
+
               {/* Minimal Top Detail */}
               <motion.div
                 variants={itemVariants}
