@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Heart, PenLine, Send, Stars, UserRound, Sparkles, Quote } from 'lucide-react';
@@ -27,8 +27,18 @@ export default function BlessingsSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
 
-  const floatingParticles = useMemo(
-    () =>
+  interface FloatingParticle {
+    id: number;
+    left: string;
+    top: string;
+    size: number;
+    delay: number;
+    duration: number;
+  }
+  const [floatingParticles, setFloatingParticles] = useState<FloatingParticle[]>([]);
+
+  useEffect(() => {
+    setFloatingParticles(
       Array.from({ length: 14 }).map((_, i) => ({
         id: i,
         left: `${Math.random() * 100}%`,
@@ -36,9 +46,9 @@ export default function BlessingsSection() {
         size: Math.random() * 5 + 3,
         delay: Math.random() * 2,
         duration: 4 + Math.random() * 4,
-      })),
-    []
-  );
+      }))
+    );
+  }, []);
 
   const handleAddBlessing = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -193,18 +203,7 @@ export default function BlessingsSection() {
             Share your prayers and heartfelt blessings for our new life together.
           </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 1, delay: 0.7 }}
-            className="mt-10 mx-auto max-w-2xl rounded-3xl border border-[#F67280]/20 bg-white/40 p-8 shadow-xl backdrop-blur-md"
-          >
-            <p className="font-serif text-xl italic leading-relaxed text-[#5D4037]">
-              "As we celebrate this special moment in our lives, our hearts quietly miss the presence of our loved ones.
-              Being far away makes this day feel incomplete without you. We wish you were here to share our happiness,
-              our smiles, and this beautiful beginning with us. No matter the distance, you are always in our hearts 🤍"
-            </p>
-          </motion.div>
+
         </motion.div>
 
         <div className="grid items-start gap-8 md:gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-12">

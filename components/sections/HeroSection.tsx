@@ -43,9 +43,9 @@ export default function HeroSection() {
           transition={{ duration: 1.1, delay: 0.1 }}
           className="font-serif text-5xl font-light leading-none tracking-[0.05em] text-[#5D4037] sm:text-7xl md:text-8xl flex flex-col sm:block items-center"
         >
-          LISHAN
+          RUWINI
           <span className="text-2xl sm:text-4xl italic mx-2 text-[#F67280]">&amp;</span>
-          OSHADHI
+          PASINDU
         </motion.h1>
 
         <motion.p
@@ -65,19 +65,19 @@ export default function HeroSection() {
         >
           <div className="flex items-center gap-6 border-y border-[#5D4037]/20 py-4 px-8">
             <div className="text-center">
-              <p className="text-[10px] uppercase tracking-widest text-[#8D6E63]">Saturday</p>
-              <p className="font-serif text-3xl text-[#5D4037]">23</p>
+              <p className="text-[10px] uppercase tracking-widest text-[#8D6E63]">Thursday</p>
+              <p className="font-serif text-3xl text-[#5D4037]">2</p>
             </div>
             <div className="h-10 w-px bg-[#5D4037]/20" />
             <div className="text-center">
-              <p className="text-[10px] uppercase tracking-widest text-[#8D6E63]">May</p>
+              <p className="text-[10px] uppercase tracking-widest text-[#8D6E63]">July</p>
               <p className="font-serif text-3xl text-[#5D4037]">2026</p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 text-[#8D6E63] text-sm mt-2">
             <Navigation className="h-3 w-3" />
-            <span className="tracking-widest uppercase text-[10px]">Semaphore Beach, South Australia</span>
+            <span className="tracking-widest uppercase text-[10px]">Monarch Imperial, Sri Jayawardanapura</span>
           </div>
         </motion.div>
 

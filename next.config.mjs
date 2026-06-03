@@ -9,6 +9,10 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'wanderadl.arcadier.io',
+      },
+      {
+        protocol: 'https',
+        hostname: 'monarchimperial.lk',
       }
     ],
   },

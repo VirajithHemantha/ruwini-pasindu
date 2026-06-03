@@ -16,8 +16,8 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Lishan & Oshadhi Wedding',
-  description: 'Join us as we celebrate the beach wedding of Lishan and Oshadhi on May 23, 2026.',
+  title: 'Ruwini & Pasindu Wedding',
+  description: 'Join us as we celebrate the wedding of Ruwini and Pasindu on July 2, 2026 at Monarch Imperial, Sri Jayawardanapura.',
   generator: 'v0.app',
   icons: {
     icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>",

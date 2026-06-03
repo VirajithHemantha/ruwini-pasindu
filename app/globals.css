@@ -5,23 +5,23 @@
 
 /* Premium Sri Lankan Kandyan Wedding Theme */
 :root {
-  /* Sunset Shores Palette */
-  --sunset-peach: #F8B195;
-  --sunset-orange: #F67280;
-  --sunset-gold: #E3A869;
-  --seafoam-light: #C06C84; /* Adjusted to complement peach */
-  --sea-turquoise: #66D2D6;
+  /* White, Gold & Champagne Palette */
+  --sunset-peach: #E8D39E; /* Soft champagne gold */
+  --sunset-orange: #C9A227; /* Rich invitation gold */
+  --sunset-gold: #D4AF37; /* Metallic gold */
+  --seafoam-light: #B5944B; /* Muted deep gold */
+  --sea-turquoise: #E5C158; /* Warm gold accent */
   --gold-accent: #D4AF37;
-  --warm-cream: #FFF5E1;
+  --warm-cream: #FFFDF9; /* Pale champagne cream background */
   --white: #FFFFFF;
-  --text-deep: #5D4037;
-  --text-muted: #8D6E63;
+  --text-deep: #3D3025; /* Elegant deep bronze text */
+  --text-muted: #7A6F68; /* Muted warm bronze text */
   --border-glass: rgba(255, 255, 255, 0.4);
   
   /* Design System Mapping */
   --background: var(--warm-cream);
   --foreground: var(--text-deep);
-  --card: rgba(255, 255, 255, 0.6);
+  --card: rgba(255, 255, 255, 0.7);
   --card-foreground: var(--text-deep);
   --primary: var(--sunset-orange);
   --primary-foreground: var(--white);

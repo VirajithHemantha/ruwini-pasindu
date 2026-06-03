@@ -5,7 +5,7 @@ import { useInView } from 'react-intersection-observer';
 import { ExternalLink, MapPin, Navigation, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 
-const LIVE_LOCATION_URL = 'https://maps.app.goo.gl/6aeaDGrZbFDHj51w7';
+const LIVE_LOCATION_URL = 'https://maps.app.goo.gl/BjUab8eb6j9J87Xe7';
 
 export default function VenueLocation() {
   const { ref, inView } = useInView({ threshold: 0.2, triggerOnce: true });
@@ -50,8 +50,8 @@ export default function VenueLocation() {
           >
             <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
                <Image 
-                  src="https://wanderadl.arcadier.io/images/items/b4e2d8f7-3158-4754-8dd1-b2672aa46fa9-dd2v2rsjpj1-photogallery1-bzigtt5glb.jpeg"
-                  alt="Semaphore Beach"
+                  src="https://monarchimperial.lk/wp-content/uploads/2024/04/DSC_5518-scaled.jpg"
+                  alt="Monarch Imperial"
                   fill
                   className="object-cover group-hover:scale-110 transition-transform duration-1000"
                />
@@ -63,7 +63,7 @@ export default function VenueLocation() {
               <div className="flex items-center justify-between gap-4 glass rounded-2xl p-6 border-white/30">
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F8B195]">Wedding Celebration</p>
-                  <h4 className="mt-1 font-serif text-xl md:text-2xl text-white">Semaphore Beach, South Australia</h4>
+                  <h4 className="mt-1 font-serif text-xl md:text-2xl text-white">Monarch Imperial, Sri Jayawardanapura</h4>
                 </div>
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F67280] text-white shadow-xl group-hover:scale-110 transition-all">
                   <Navigation className="h-6 w-6" />
@@ -85,11 +85,11 @@ export default function VenueLocation() {
               </div>
 
               <h3 className="font-serif text-3xl leading-tight text-[#5D4037]">
-                Semaphore Beach,<br />South Australia
+                Monarch Imperial,<br />Sri Jayawardanapura
               </h3>
 
               <p className="mt-6 text-sm leading-relaxed text-[#8D6E63]">
-                Join us for an evening of celebration at the beautiful Semaphore Beach. We can't wait to share this sunset with you.
+                Join us for a beautiful evening of celebration at Monarch Imperial. We can't wait to share our special day with you.
               </p>
 
               <motion.a
@@ -106,8 +106,9 @@ export default function VenueLocation() {
 
               <div className="mt-8 pt-8 border-t border-[#5D4037]/10">
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8D6E63]">Ceremony & Reception</p>
-                <p className="mt-2 text-sm text-[#5D4037] font-medium">Saturday, May 23, 2026</p>
-                <p className="text-sm text-[#5D4037] font-medium">Starts at 4:30 PM</p>
+                <p className="mt-2 text-sm text-[#5D4037] font-medium">Thursday, July 2, 2026</p>
+                <p className="text-sm text-[#5D4037] font-medium">Poruwa Ceremony: 5:14 PM</p>
+                <p className="text-sm text-[#5D4037] font-medium">Reception: 6:00 PM - 11:30 PM</p>
               </div>
             </div>
           </motion.div>

@@ -19,7 +19,7 @@ export default function CountdownSection() {
     triggerOnce: true,
   });
 
-  const targetDate = useMemo(() => new Date('2026-05-23T15:00:00').getTime(), []);
+  const targetDate = useMemo(() => new Date('2026-07-02T17:14:00').getTime(), []);
 
   const getTimeLeft = (): TimeLeft => {
     const now = new Date().getTime();

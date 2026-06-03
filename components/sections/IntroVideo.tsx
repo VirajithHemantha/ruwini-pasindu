@@ -9,13 +9,34 @@ interface IntroVideoProps {
 }
 
 export default function IntroVideo({ onComplete }: IntroVideoProps) {
+  interface Particle {
+    width: number;
+    height: number;
+    left: number;
+    top: number;
+    duration: number;
+    delay: number;
+  }
+
   const [isMuted, setIsMuted] = useState(false);
   const [showContent, setShowContent] = useState(false);
+  const [particles, setParticles] = useState<Particle[]>([]);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => setShowContent(true), 800);
-    
+
+    setParticles(
+      Array.from({ length: 6 }).map(() => ({
+        width: Math.random() * 200 + 100,
+        height: Math.random() * 200 + 100,
+        left: Math.random() * 100,
+        top: Math.random() * 100,
+        duration: Math.random() * 20 + 20,
+        delay: Math.random() * -20,
+      }))
+    );
+
     // Explicitly play video to handle mobile auto-play policies
     if (videoRef.current) {
       // Attempt to play with sound first
@@ -93,7 +114,7 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
       <div className="absolute inset-0 bg-black/30" />
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.5)_100%)]" />
-      
+
       {/* Premium Content Overlay */}
       <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
         <AnimatePresence>
@@ -105,7 +126,7 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
               className="flex flex-col items-center max-w-5xl"
             >
               {/* Minimal Top Detail */}
-              <motion.div 
+              <motion.div
                 variants={itemVariants}
                 className="mb-16 flex flex-col items-center gap-4"
               >
@@ -125,7 +146,7 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
                   className="flex flex-col items-center"
                 >
                   <h1 className="font-serif text-[clamp(2.5rem,10vw,8rem)] font-extralight text-white leading-tight tracking-[0.2em] drop-shadow-2xl">
-                    LISHAN
+                    RUWINI
                   </h1>
                   <div className="flex items-center gap-4 -my-2 sm:-my-4">
                     <div className="h-[0.5px] w-12 sm:w-24 bg-white/20" />
@@ -133,23 +154,23 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
                     <div className="h-[0.5px] w-12 sm:w-24 bg-white/20" />
                   </div>
                   <h1 className="font-serif text-[clamp(2.5rem,10vw,8rem)] font-extralight text-white leading-tight tracking-[0.2em] drop-shadow-2xl">
-                    OSHADHI
+                    PASINDU
                   </h1>
                 </motion.div>
-                
+
                 <motion.div
                   variants={itemVariants}
                   className="flex flex-col items-center w-full"
                 >
                   <div className="h-20 w-[0.5px] bg-gradient-to-b from-transparent via-white/40 to-transparent my-4" />
-                  
+
                   <p className="font-serif text-2xl sm:text-4xl tracking-[0.4em] text-white/90 mb-8 font-light">
-                    23 . 05 . 2026
+                    02 . 07 . 2026
                   </p>
-                  
+
                   <div className="flex items-center justify-center gap-4 text-white/50 px-4 py-2 border-y border-white/5 backdrop-blur-sm bg-white/5">
                     <Sparkles className="h-3 w-3 text-white/40" />
-                    <span className="text-[9px] sm:text-[11px] uppercase tracking-[0.5em] text-white/70">Semaphore Beach, South Australia</span>
+                    <span className="text-[9px] sm:text-[11px] uppercase tracking-[0.5em] text-white/70">Monarch Imperial, Sri Jayawardanapura</span>
                     <Sparkles className="h-3 w-3 text-white/40" />
                   </div>
                 </motion.div>
@@ -167,15 +188,15 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
                   {/* Glassmorphism Button Background */}
                   <div className="absolute inset-0 border border-white/20 group-hover:border-white/50 transition-colors duration-500" />
                   <div className="absolute inset-0 bg-white/5 backdrop-blur-md opacity-40 group-hover:opacity-100 transition-opacity duration-500" />
-                  
+
                   {/* Moving Gradient Border */}
                   <div className="absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-700 bg-gradient-to-r from-transparent via-white/40 to-transparent animate-shimmer" />
-                  
+
                   <span className="relative z-10 text-[10px] sm:text-[11px] font-light uppercase tracking-[0.6em] text-white flex items-center gap-3">
                     View Invitation
                     <MousePointer2 className="w-3 h-3 opacity-50 group-hover:translate-x-1 transition-transform" />
                   </span>
-                  
+
                   {/* Subtle Inner Glow */}
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-20 bg-white transition-opacity duration-500" />
                 </button>
@@ -198,20 +219,20 @@ export default function IntroVideo({ onComplete }: IntroVideoProps) {
 
       {/* Aesthetic Frame - More Subtle and Responsive */}
       <div className="pointer-events-none absolute inset-6 sm:inset-12 border border-white/5 z-0" />
-      
+
       {/* Animated Floating Particles Background Effect (CSS only) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 opacity-30">
-        {[...Array(6)].map((_, i) => (
+        {particles.map((particle, i) => (
           <div
             key={i}
             className="absolute rounded-full bg-white/20 blur-xl animate-float"
             style={{
-              width: `${Math.random() * 200 + 100}px`,
-              height: `${Math.random() * 200 + 100}px`,
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDuration: `${Math.random() * 20 + 20}s`,
-              animationDelay: `${Math.random() * -20}s`,
+              width: `${particle.width}px`,
+              height: `${particle.height}px`,
+              left: `${particle.left}%`,
+              top: `${particle.top}%`,
+              animationDuration: `${particle.duration}s`,
+              animationDelay: `${particle.delay}s`,
             }}
           />
         ))}

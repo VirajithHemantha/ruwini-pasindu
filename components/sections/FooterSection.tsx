@@ -27,10 +27,10 @@ export default function FooterSection() {
             className="flex flex-col items-center"
           >
             <h2 className="mb-4 font-serif text-4xl font-light tracking-widest text-[#5D4037] sm:text-5xl">
-              LISHAN <span className="text-2xl text-[#F67280]">&amp;</span> OSHADHI
+              RUWINI <span className="text-2xl text-[#F67280]">&amp;</span> PASINDU
             </h2>
             <p className="text-[10px] font-bold tracking-[0.4em] text-[#8D6E63] uppercase mb-8">
-              May 23, 2026 | Semaphore Beach, South Australia
+              July 2, 2026 | Monarch Imperial, Sri Jayawardanapura
             </p>
             <div className="h-px w-24 bg-gradient-to-r from-transparent via-[#5D4037]/20 to-transparent" />
           </motion.div>
@@ -38,7 +38,7 @@ export default function FooterSection() {
 
         <div className="flex flex-col items-center justify-between gap-6 border-t border-[#5D4037]/10 pt-10 text-[10px] font-bold tracking-[0.2em] text-[#8D6E63] md:flex-row">
           <p className="uppercase">
-            &copy; {new Date().getFullYear()} LISHAN &amp; OSHADHI. ALL RIGHTS RESERVED.
+            &copy; {new Date().getFullYear()} RUWINI &amp; PASINDU. ALL RIGHTS RESERVED.
           </p>
           <div className="flex items-center gap-3">
             <Heart className="h-3 w-3 fill-[#F67280] text-[#F67280]" />

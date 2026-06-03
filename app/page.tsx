@@ -3,12 +3,11 @@
 import { useState, useEffect } from 'react';
 import IntroVideo from '@/components/sections/IntroVideo';
 import HeroSection from '@/components/sections/HeroSection';
-import StorySection from '@/components/sections/StorySection';
-import CeremonyDetails from '@/components/sections/CeremonyDetails';
+import WeddingInviteSection from '@/components/sections/WeddingInviteSection';
 import CountdownSection from '@/components/sections/CountdownSection';
 import VenueLocation from '@/components/sections/VenueLocation';
 import BlessingsSection from '@/components/sections/BlessingsSection';
-import GallerySection from '@/components/sections/GallerySection';
+import RSVPSection from '@/components/sections/RSVPSection';
 import FooterSection from '@/components/sections/FooterSection';
 import MusicPlayer from '@/components/MusicPlayer';
 
@@ -30,12 +29,11 @@ export default function Home() {
       ) : (
         <>
           <HeroSection />
-          <StorySection />
-          <CeremonyDetails />
+          <WeddingInviteSection />
           <CountdownSection />
           <VenueLocation />
           <BlessingsSection />
-          <GallerySection />
+          <RSVPSection />
           <FooterSection />
         </>
       )}
